@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Muestreo — iPad mini</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body>
+
+  <!-- ── iPad mini 6 device frame ── -->
+  <div class="ipad-device">
+    <div class="ipad-camera"></div>
+    <div class="ipad-side-btn ipad-top-btn"></div>
+    <div class="ipad-side-btn ipad-vol-up"></div>
+    <div class="ipad-side-btn ipad-vol-down"></div>
+    <div class="ipad-usbc"></div>
+
+    <div class="ipad-screen-outer">
+      <div class="ipad-screen">
+
+        <!-- Status bar -->
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="status-icons">
+            <!-- wifi -->
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px">
+              <path
+                d="M1.5 8.5a14.5 14.5 0 0 1 21 0l-2.1 2.1a11.5 11.5 0 0 0-16.8 0L1.5 8.5zm4.2 4.2a8.5 8.5 0 0 1 12.6 0l-2.1 2.1a5.5 5.5 0 0 0-8.4 0l-2.1-2.1zm4.2 4.2a2.5 2.5 0 0 1 4.2 0L12 19.2l-2.1-2.3z" />
+            </svg>
+            <!-- battery -->
+            <svg viewBox="0 0 24 10" fill="none" style="width:22px;height:11px">
+              <rect x=".5" y=".5" width="19" height="9" rx="2.5" stroke="currentColor" stroke-opacity=".35" />
+              <rect x="1.5" y="1.5" width="15" height="7" rx="1.5" fill="currentColor" />
+              <path d="M21 3.5v3a1.5 1.5 0 0 0 0-3z" fill="currentColor" opacity=".4" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Screen stack -->
+        <div id="screen-container">
+
+          <!-- SCREEN: Principal — Módulos -->
+          <div class="screen active" id="screen-modules">
+            <div class="topbar" style="padding:12px 14px 10px;">
+              <div>
+                <div class="topbar-title">Simulador de campo</div>
+                <div class="topbar-sub">Selecciona un módulo</div>
+              </div>
+              <span class="badge badge-ok">4 módulos</span>
+            </div>
+
+            <div class="module-list" id="module-list">
+              <button class="module-card" data-module="muertas">
+                <span class="module-kicker">Módulo 1</span>
+                <span class="module-title">Registro de plantas muertas</span>
+                <span class="module-sub">Ingreso por cama · vistas mapa y lista</span>
+              </button>
+              <button class="module-card" data-module="alturas">
+                <span class="module-kicker">Módulo 2</span>
+                <span class="module-title">Toma de alturas</span>
+                <span class="module-sub">Ingreso por pambil · solo altura</span>
+              </button>
+              <button class="module-card" data-module="r20">
+                <span class="module-kicker">Módulo 3</span>
+                <span class="module-title">Registro a 20 cm</span>
+                <span class="module-sub">Altura, diámetro y estructura</span>
+              </button>
+              <button class="module-card" data-module="r80">
+                <span class="module-kicker">Módulo 4</span>
+                <span class="module-title">Registro a 80 cm</span>
+                <span class="module-sub">Altura, diámetro y estructura</span>
+              </button>
+            </div>
+          </div><!-- /screen-modules -->
+
+          <!-- SCREEN: Planes de producción -->
+          <div class="screen" id="screen-plans">
+            <div class="topbar" style="padding:12px 14px 10px;">
+              <button class="topbar-back" onclick="goToModules()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                  stroke-linejoin="round" style="width:14px;height:14px">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+                Módulos
+              </button>
+              <div style="text-align:center;">
+                <div class="topbar-title">Planes de producción</div>
+                <div class="topbar-sub" id="plans-subtitle">Selecciona un plan</div>
+              </div>
+              <span class="badge badge-ok">Activos</span>
+            </div>
+
+            <div style="padding:8px 12px;border-bottom:0.5px solid var(--color-border-tertiary);flex-shrink:0;">
+              <div
+                style="display:flex;align-items:center;gap:7px;background:var(--color-background-secondary);border-radius:9px;padding:7px 10px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round"
+                  style="width:13px;height:13px;color:var(--color-text-tertiary);flex-shrink:0;">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <span style="font-size:12px;color:var(--color-text-tertiary);">Buscar bloque o variedad…</span>
+              </div>
+            </div>
+
+            <div class="plan-list" id="plan-list"></div>
+          </div><!-- /screen-plans -->
+
+          <!-- SCREEN: Registro de plantas muertas -->
+          <div class="screen" id="screen-dead">
+            <div class="topbar">
+              <button class="topbar-back" onclick="goToPlans()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                  stroke-linejoin="round" style="width:14px;height:14px">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+                Planes
+              </button>
+              <div style="text-align:center;">
+                <div class="topbar-title" id="dead-title">Bloque B-38 · Plantas muertas</div>
+                <div class="topbar-sub" id="dead-sub">37 camas · Actualiza por cama</div>
+              </div>
+              <span class="badge badge-borde">Muertas</span>
+            </div>
+
+            <div class="tab-bar">
+              <div class="tab active" id="tab-dead-mapa" onclick="switchDeadTab('mapa')">Mapa de camas</div>
+              <div class="tab" id="tab-dead-lista" onclick="switchDeadTab('lista')">Lista de camas</div>
+            </div>
+
+            <div class="view active" id="view-dead-mapa">
+              <div class="stats-row">
+                <div class="stat">
+                  <div class="stat-lbl">Camas</div>
+                  <div class="stat-val">37</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-lbl">Reportadas</div>
+                  <div class="stat-val" id="dead-stat-report">0</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-lbl">Muertas</div>
+                  <div class="stat-val" id="dead-stat-total">0</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-lbl">Promedio</div>
+                  <div class="stat-val" id="dead-stat-avg">0.0</div>
+                </div>
+              </div>
+              <div class="dead-grid" id="dead-grid"></div>
+            </div>
+
+            <div class="view" id="view-dead-lista">
+              <div class="dead-list" id="dead-list"></div>
+            </div>
+
+            <div class="bottom-bar">
+              <button class="btn-main">Guardar avance de muestreo</button>
+            </div>
+          </div><!-- /screen-dead -->
+
+          <!-- SCREEN: Main (bloque + lista tabs) -->
+          <div class="screen" id="screen-main">
+            <div class="topbar">
+              <button class="topbar-back" onclick="goToPlans()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                  stroke-linejoin="round" style="width:14px;height:14px">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+                Planes
+              </button>
+              <div style="text-align:center;">
+                <div class="topbar-title" id="main-title">Bloque B-38 · 2024-1</div>
+                <div class="topbar-sub" id="main-sub">37 camas · 190 pambiles · 17 seleccionados</div>
+              </div>
+              <span class="badge badge-ok" id="main-badge">En curso</span>
+            </div>
+
+            <div class="tab-bar">
+              <div class="tab active" id="tab-mapa" onclick="switchTab('mapa')">Mapa del bloque</div>
+              <div class="tab" id="tab-lista" onclick="switchTab('lista')">Lista de pambiles</div>
+            </div>
+
+            <!-- TAB: Mapa -->
+            <div class="view active" id="view-mapa">
+              <div class="stats-row">
+                <div class="stat">
+                  <div class="stat-lbl">Camas</div>
+                  <div class="stat-val">37</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-lbl">Muestra</div>
+                  <div class="stat-val">17</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-lbl">Listos</div>
+                  <div class="stat-val">7</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-lbl">Avance</div>
+                  <div class="stat-val">41%</div>
+                </div>
+              </div>
+              <div class="legend">
+                <div class="leg-item">
+                  <div class="leg-dot" style="background:#EF9F27;border:1px solid #BA7517;"></div>Muestra borde
+                </div>
+                <div class="leg-item">
+                  <div class="leg-dot" style="background:#85B7EB;border:1px solid #378ADD;"></div>Muestra interior
+                </div>
+                <div class="leg-item">
+                  <div class="leg-dot" style="background:#5DCAA5;border:1px solid #1D9E75;"></div>Completado
+                </div>
+                <div class="leg-item">
+                  <div class="leg-dot" style="background:#185FA5;"></div>Activo
+                </div>
+                <div class="leg-item">
+                  <div class="leg-dot" style="background:#f5f5f7;border:1px solid #e8e8ed;"></div>Normal
+                </div>
+              </div>
+              <div class="block-scroll" id="block-grid"></div>
+            </div>
+
+            <!-- TAB: Lista -->
+            <div class="view" id="view-lista">
+              <div class="stats-row">
+                <div class="stat">
+                  <div class="stat-lbl">Total</div>
+                  <div class="stat-val">17</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-lbl">Listos</div>
+                  <div class="stat-val">7</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-lbl">Pendientes</div>
+                  <div class="stat-val">10</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-lbl">Plantas</div>
+                  <div class="stat-val">51</div>
+                </div>
+              </div>
+              <div class="pambil-list-scroll" id="pambil-list"></div>
+              <div class="bottom-bar">
+                <button class="btn-main" onclick="openCaptura(null)">Continuar con pambil activo</button>
+              </div>
+            </div>
+
+          </div><!-- /screen-main -->
+
+          <!-- SCREEN: Captura de planta (pantalla de ingreso de muestra) -->
+          <div class="screen" id="screen-captura">
+            <div class="topbar">
+              <button class="topbar-back" onclick="goBack()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                  stroke-linejoin="round" style="width:14px;height:14px">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+                Bloque
+              </button>
+              <div style="text-align:right;">
+                <div class="topbar-title" id="cap-title">Cama 11 · Pambil 7</div>
+                <div class="topbar-sub" id="cap-sub">Planta ID: P7-F3-02</div>
+              </div>
+              <span class="badge" id="cap-badge">Interior</span>
+            </div>
+
+            <div class="dots">
+              <div class="dot dot-ok">✓</div>
+              <div class="dot-line"></div>
+              <div class="dot dot-act">2</div>
+              <div class="dot-line" style="opacity:.3;"></div>
+              <div class="dot dot-pend">3</div>
+            </div>
+            <div
+              style="text-align:center;font-size:11px;color:var(--color-text-secondary);padding-bottom:12px;flex-shrink:0;"
+              id="cap-progress-text">
+              Planta 2 de 3 en este pambil</div>
+
+            <div class="section">
+              <div class="lbl" style="margin-bottom:9px;font-size:11px;" id="cap-fields-title">Variables a registrar
+              </div>
+              <div class="row3" id="cap-fields-container">
+                <div class="field-card" id="cap-field-altura">
+                  <div class="lbl">Altura</div>
+                  <div class="val"><span id="cap-altura-val">—</span><span class="field-unit"> cm</span></div>
+                </div>
+                <div class="field-card active" id="cap-field-diametro">
+                  <div class="lbl blue">Diámetro</div>
+                  <div class="val"><span id="cap-diametro-val">42.5</span><span class="field-unit"
+                      style="color:var(--color-text-secondary);"> mm</span>
+                  </div>
+                </div>
+                <div class="field-card" id="cap-field-estructura">
+                  <div class="lbl">Estructura</div>
+                  <div class="val"><span id="cap-estructura-val">—</span><span class="field-unit"> cm</span></div>
+                </div>
+                <div class="field-card" id="cap-field-plantas">
+                  <div class="lbl">Nº de tallos</div>
+                  <div class="val"><span id="cap-plantas-val">—</span><span class="field-unit"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section"
+              style="flex:1;border-bottom:none;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;">
+              <button class="btn-p btn-primary" onclick="goBack()" id="cap-save-btn">Guardar planta 2 de 3</button>
+              <button class="btn-p btn-danger" id="cap-suplente-btn">Planta no medible — activar suplente</button>
+            </div>
+
+          </div><!-- /screen-captura -->
+
+        </div><!-- /screen-container -->
+
+        <div class="num-pad" id="num-pad">
+          <div class="num-pad-head">
+            <span class="num-pad-title" id="num-pad-title">Ingresar valor</span>
+            <span class="num-pad-value" id="num-pad-value">0</span>
+          </div>
+          <div class="num-pad-grid">
+            <button class="num-key" data-key="1">1</button>
+            <button class="num-key" data-key="2">2</button>
+            <button class="num-key" data-key="3">3</button>
+            <button class="num-key" data-key="4">4</button>
+            <button class="num-key" data-key="5">5</button>
+            <button class="num-key" data-key="6">6</button>
+            <button class="num-key" data-key="7">7</button>
+            <button class="num-key" data-key="8">8</button>
+            <button class="num-key" data-key="9">9</button>
+            <button class="num-key" data-key=".">.</button>
+            <button class="num-key" data-key="0">0</button>
+            <button class="num-key num-key-del" data-key="del">⌫</button>
+          </div>
+          <div class="num-pad-actions">
+            <button class="num-pad-btn" id="num-pad-cancel">Cancelar</button>
+            <button class="num-pad-btn num-pad-btn-primary" id="num-pad-ok">Aceptar</button>
+          </div>
+        </div>
+
+      </div><!-- /ipad-screen -->
+    </div><!-- /ipad-screen-outer -->
+  </div><!-- /ipad-device -->
+
+  <div class="tooltip" id="tip"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
